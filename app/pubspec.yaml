@@ -1,0 +1,26 @@
+name: genui_lab
+description: "A GenUI / A2UI + Flutter AI Toolkit POC: the agent builds the UI, the app owns the catalog."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  a2ui_core: ^0.12.0
+  a2ui_flutter: ^0.8.0
+  flutter_ai_toolkit: ^1.2.0
+  flutter_riverpod: ^3.5.0
+  hooks_riverpod: ^3.5.0
+  http: ^1.7.0
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

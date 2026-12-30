@@ -1,0 +1,11 @@
+name: genui_lab_server
+description: Genkit Dart agent for the GenUI Lab app.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  genkit: ^1.0.3
+  genkit_google_genai: ^1.2.0
