@@ -1,5 +1,7 @@
 # GenUI Lab
 
+[![CI](https://github.com/pfonseca/genui-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/pfonseca/genui-lab/actions/workflows/ci.yml)
+
 An agent that builds the UI, an app that owns the catalog, and the seam between
 them visible in the code. Four pieces of Flutter's 2026 AI stack in one runnable
 POC.

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: analyze + test (fvm)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      # The pin lives in app/.fvmrc; cache the SDK it names so a run that does
+      # not change the pin skips the ~1 GB download.
+      - name: Cache the pinned SDK
+        uses: actions/cache@v4
+        with:
+          path: ~/fvm/versions
+          key: fvm-${{ runner.os }}-${{ hashFiles('app/.fvmrc') }}
+
+      - name: Install fvm
+        working-directory: .
+        run: |
+          curl -fsSL https://fvm.app/install.sh | bash
+          echo "$HOME/fvm/bin" >> "$GITHUB_PATH"
+
+      - name: Install the pinned Flutter
+        run: |
+          fvm install
+          fvm flutter --version
+
+      - name: Resolve dependencies
+        run: fvm flutter pub get
+
+      - name: Analyze
+        run: fvm flutter analyze lib test
+
+      - name: Test
+        run: fvm flutter test
