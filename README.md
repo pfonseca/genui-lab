@@ -39,14 +39,18 @@ provider swap.
 
 ## Run it
 
+The app pins its SDK with FVM (`.fvmrc` → Flutter 3.50.4). Install it once with
+`dart pub global activate fvm`, then every command below reads the pin:
+
 ```bash
 # app, offline mode (default)
 cd app
-flutter pub get
-flutter run
+fvm install
+fvm flutter pub get
+fvm flutter run
 
 # app, talking to the Genkit server
-flutter run --dart-define=SERVER=http://localhost:8080
+fvm flutter run --dart-define=SERVER=http://localhost:8080
 #   Android emulator: http://10.0.2.2:8080
 
 # server
@@ -112,8 +116,8 @@ Both are silent at runtime — the app looks fine and renders nothing:
 
 ## Verified
 
-- `dart analyze lib test` → no issues.
-- `flutter test` → 6/6 passing.
+- `fvm flutter analyze lib test` → no issues.
+- `fvm flutter test` → 6/6 passing.
 - `dart run tool/check.dart` (server) → planner self-check ok.
 - Screenshots rendered from the release web build on Flutter 3.50.4 / Dart 3.14.4.
 
